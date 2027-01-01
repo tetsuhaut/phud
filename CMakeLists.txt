@@ -364,7 +364,7 @@ set(FLTK_SKIP_OPENGL true)
 find_package(FLTK 1.4.5 REQUIRED)
 # - FLTK cmake conf does not handle version :(
 if(FLTK_VERSION VERSION_LESS "1.4.5")
-  message(FATAL_ERROR "FLTK version '${FLTK_VERSION}' is too old")
+  message(FATAL_ERROR "FLTK version '${FLTK_VERSION}' is too old, should be at least 1.4.5")
 endif()
 # Mark FLTK headers as SYSTEM to suppress warnings from external code
 target_include_directories(mainLib SYSTEM PRIVATE ${FLTK_INCLUDE_DIRS})

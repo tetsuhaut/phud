@@ -32,8 +32,9 @@ ECHO. >> %~dp0\build-dependencies.log
 ECHO Building fltk for %COMPILER%... >> %~dp0\build-dependencies.log
 ECHO. >> %~dp0\build-dependencies.log
 PUSHD %LIB_DIR%\fltk
-IF EXIST build-fltk-%COMPILER%.bat (
-  build-fltk-%COMPILER%.bat >> %~dp0\build-dependencies.log
+REM the fltk scripts are used from the phud scripts dir, fltk is built in the current dir
+IF EXIST %~dp0build-fltk-%COMPILER%.bat (
+  CALL %~dp0build-fltk-%COMPILER%.bat >> %~dp0\build-dependencies.log
   @ECHO OFF
   ECHO Done.
 ) ELSE (
